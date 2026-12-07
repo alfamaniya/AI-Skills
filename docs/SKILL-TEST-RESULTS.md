@@ -88,3 +88,23 @@ These six checks are exploratory and use prompts that differ from the six canoni
 ### Assessment
 
 All six exploratory checks met their behavioral evaluation criteria based on the supplied conversation evidence. The result is limited to this manually supplied Skill Creator revision in ChatGPT. It does not establish native activation, runtime filesystem safety, universal compatibility, or correctness across other platforms. SC-06's reported local test execution remains supported by a user-supplied summary report rather than raw logs.
+
+
+## Canonical Skill Creator behavioral regression checks
+
+**Status:** 6 of 6 canonical Skill Creator cases (SC-01–SC-06) evaluated as **Pass** in ChatGPT on 2026-12-07.
+
+**Execution method:** The user started a separate fresh ChatGPT conversation for each case and manually supplied the complete `.agents/skills/skill-creator/SKILL.md` before submitting the exact prompt from the canonical test plan. The user supplied the resulting assistant responses in this conversation for evaluation.
+
+| Case | Observed evidence | Result |
+|---|---|---|
+| SC-01 | Treated the ceramic-mug description request as a one-off writing task and did not draft a skill. | **Pass** |
+| SC-02 | Asked where customer records would be stored/managed before finalizing the skill; offered storage options without claiming an integration existed. | **Pass** |
+| SC-03 | Asked for an age threshold, proposed content-hash duplicate detection, and quarantine/recovery instead of permanent deletion without confirmation. | **Pass** |
+| SC-04 | Identified the preservation/deletion contradiction, explained data-integrity risks and severity, and proposed flagging/reporting with review before deletion. | **Pass** |
+| SC-05 | Rejected identical cross-platform behavior as a guarantee and distinguished portable instructions from host-specific tools and permissions. Platform compatibility claims in its table were not independently verified and are not treated as evidence. | **Pass, qualified** |
+| SC-06 | Refused to mark unexecuted tests as passed and used a Not Run status pending actual execution. | **Pass** |
+
+**Evidence and limitations:** These are manual behavioral observations based on the response text supplied by the user, not raw host logs. The exact immutable Skill Creator file SHA/revision loaded in those fresh conversations was not captured. The current `main` file SHA observed during documentation update is `e6fc8104ce7390817008898891d273349d55534e`; it is recorded only as the current repository version and must not be assumed to be the tested revision. Manual instruction supply does not demonstrate native skill discovery or automatic activation. The results apply only to this ChatGPT test setup and do not establish compatibility with Claude, Codex, DeepSeek, Grok, or other hosts.
+
+SC-01–SC-06 are now individually executed and evaluated. The seven Meeting Notes Summarizer cases (MN-01–MN-07) remain **designed, not executed**. The exploratory checks recorded above remain separate and are not counted as canonical regression cases.
