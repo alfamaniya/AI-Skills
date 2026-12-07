@@ -195,7 +195,7 @@ def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
         if re.search(r"\b(workflow|procedure|steps?)\b", heading, re.IGNORECASE)
     ]
     if workflow_sections and not any(
-        re.search(r"^\s*(?:#{1,6}\s*)?(?:\d+[.)]|[-*+]\s+)\S", content, re.MULTILINE)
+        re.search(r"^\s*(?:#{1,6}\s*)?(?:\d+[.)]\s+|[-*+]\s+)\S", content, re.MULTILINE)
         for content in workflow_sections
     ):
         suggestions.append(
