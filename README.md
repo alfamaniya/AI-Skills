@@ -49,6 +49,12 @@ AI-Skills/
 4. Follow the skill's safety, permission, and verification requirements.
 5. Check [the recorded test results](docs/SKILL-TEST-RESULTS.md) before treating a skill as validated.
 
+## Source of truth and maintenance
+
+- The `main` branch is the canonical source for skills, documentation, and recorded test status.
+- Before continuing work or making changes, inspect the current repository files rather than relying only on previous chat context.
+- When a skill changes, update its related documentation and test results; record notable repository changes in the changelog.
+
 ## Compatibility
 
 The Agent Skills file format is portable, but automatic discovery, activation, tool access, and execution differ by platform and account. See [Platform Compatibility](docs/PLATFORM-COMPATIBILITY.md). A shared `SKILL.md` does not grant an AI agent access to GitHub or other external services.
