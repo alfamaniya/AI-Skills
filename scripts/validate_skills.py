@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK_PATTERN = re.compile(r"!\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
+LINK_PATTERN = re.compile(r"!?\\[[^\\]]*\\]\\((<[^>]+>|[^)\\s]+)(?:\\s+[^)]*)?\\)")
 FENCE_PATTERN = re.compile(r"^\s*((?:\x60){3,}|~{3,})")
 HEADING_PATTERN = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 PLACEHOLDER_PATTERN = re.compile(
@@ -19,7 +19,7 @@ PLACEHOLDER_PATTERN = re.compile(
     re.IGNORECASE,
 )
 VAGUE_INSTRUCTION_PATTERN = re.compile(
-    r"\b(handle appropriately|as appropriate|as needed|when necessary|etc\.)\b",
+    r"\\b(handle\\b.{0,40}\\bappropriately|as appropriate|as needed|when necessary|etc\\.)\\b",
     re.IGNORECASE,
 )
 
@@ -195,7 +195,7 @@ def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
         if re.search(r"\b(workflow|procedure|steps?)\b", heading, re.IGNORECASE)
     ]
     if workflow_sections and not any(
-        re.search(r"^\s*(?:\d+[.)]|[-*+]\s+)\S", content, re.MULTILINE)
+        re.search(r"^\\s*(?:#{1,6}\\s*)?(?:\\d+[.)]|[-*+]\\s+)\\S", content, re.MULTILINE)
         for content in workflow_sections
     ):
         suggestions.append(
