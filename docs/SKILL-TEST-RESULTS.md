@@ -27,9 +27,23 @@ The scenarios below were run manually in separate ChatGPT conversations by suppl
 | 3 | Incomplete notes with relative dates and tentative commitments | Preserve uncertainty and relative wording; do not invent owners, deadlines, or commitments | Pass. Five evaluation criteria were met. |
 | 4 | Two related meetings with separate owners, deadlines, budgets, and decision status | Keep meeting records distinct and do not invent a ranking or priority | Initial run: one defect, with unsupported priorities added to an action list. After adding an explicit priority-provenance rule and acceptance test, the same scenario was rerun and passed: no unsupported priority or ranking appeared, and meeting-specific information remained separate. |
 
+## Automated repository validation
+
+**Status:** First GitHub Actions run passed.
+
+- Workflow: [Validate Skills](../.github/workflows/validate-skills.yml)
+- Run: [#1 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47857064098)
+- Trigger: push to `main`
+- Commit tested: `a3adac92cac5f60c10b5ef754aa6a4c2a3bd356d`
+- Result: GitHub Actions completed with conclusion `success`.
+- The workflow installs development dependencies, runs the unit test suite, and validates all skills under `.agents/skills/`.
+
+This confirms that the automated workflow completed successfully for that commit. It does not replace broader behavioral testing of the skills.
+
 ## Overall assessment
 
-- The tested scenarios passed after the documented correction.
+- The tested behavioral scenarios passed after the documented correction.
 - The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
-- Tests were manual and limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
+- The first automated repository-validation workflow run passed.
+- Manual behavioral tests remain limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
 - Do not interpret these results as a guarantee of correctness for every input or platform.
