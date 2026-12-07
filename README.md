@@ -29,6 +29,7 @@ AI-Skills/
 │   └── workflows/
 │       └── validate-skills.yml
 ├── docs/
+│   ├── BEHAVIORAL-TEST-PLAN.md
 │   ├── PLATFORM-COMPATIBILITY.md
 │   └── SKILL-TEST-RESULTS.md
 ├── scripts/
@@ -49,7 +50,11 @@ AI-Skills/
 - **[skill-creator](.agents/skills/skill-creator/SKILL.md)** — designs, audits, tests, and improves focused, reusable Agent Skills. Its supporting references define review criteria and a consistent test-report format.
 - **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts one or more meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.
 
-## Behavioral testing\n\n- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions.\n\n## Automated validation
+## Behavioral testing
+
+- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions.
+
+## Automated validation
 
 The repository includes a read-only Python validator and a GitHub Actions workflow.
 
