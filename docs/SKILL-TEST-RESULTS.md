@@ -38,12 +38,19 @@ The scenarios below were run manually in separate ChatGPT conversations by suppl
 - Result: GitHub Actions completed with conclusion `success`.
 - The workflow installs development dependencies, runs the unit test suite, and validates all skills under `.agents/skills/`.
 
-This confirms that the automated workflow completed successfully for that commit. It does not replace broader behavioral testing of the skills.
+## Advisory quality review
+
+The validator now emits non-blocking suggestions for five structural signals: purpose and activation scope; inputs and outputs; workflow; boundaries or edge-case handling; and examples, tests, or verification guidance.
+
+These checks inspect headings and a small set of related terms. They cannot determine whether the instructions are correct, complete, safe, or behaviorally effective. A missing signal is a prompt for human review, not proof of a defect. Advisory suggestions do not affect the validation exit code or block GitHub Actions.
+
+Unit coverage added for missing signals, a skill with the expected section structure, and confirmation that advisory suggestions do not fail structural validation. The actual GitHub Actions result for this change is pending until the workflow completes.
 
 ## Overall assessment
 
 - The tested behavioral scenarios passed after the documented correction.
 - The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
 - The first automated repository-validation workflow run passed.
+- The new advisory quality checks are heuristic and require human review; they are not semantic or behavioral tests.
 - Manual behavioral tests remain limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
 - Do not interpret these results as a guarantee of correctness for every input or platform.
