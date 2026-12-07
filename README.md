@@ -54,8 +54,8 @@ AI-Skills/
 The repository includes a read-only Python validator and a GitHub Actions workflow.
 
 - Structural checks cover skill frontmatter, metadata constraints, folder/name consistency, local Markdown links, and fenced code blocks.
-- Advisory quality checks look for explicit purpose and activation scope, inputs and outputs, workflow steps, boundaries or edge-case handling, and examples, tests, or verification guidance.
-- Quality suggestions are informational only: they do not change files and do not fail GitHub Actions. They are heuristic signals, not a semantic judgment of skill quality.
+- Advisory quality checks now inspect more than heading presence: they also flag empty sections, common placeholder markers, vague directive phrases, and workflow sections without explicit steps. Existing scope, inputs/outputs, boundary, and test/verification signals remain in place.
+- These checks are conservative heuristics. They cannot judge semantic correctness, resolve contradictions, or prove that a workflow is safe or effective. Suggestions are informational only: they do not change files and do not fail GitHub Actions.
 - Unit tests are in `tests/test_validator.py`.
 - GitHub Actions runs the unit test suite and validates all skills on pushes and pull requests targeting `main`; it can also be started manually.
 - The validator is read-only and does not modify skill files.
