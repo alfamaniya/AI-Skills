@@ -1,1 +1,62 @@
 # AI-Skills
+
+A practical, version-controlled library of reusable Agent Skills for software development and general-purpose AI workflows.
+
+The repository is designed around the open Agent Skills format. Its canonical skill location is `.agents/skills/`, which is recognized by Codex in repository-scoped workflows. Skills are kept portable where possible; platform-specific setup instructions live separately from the skill itself.
+
+## Goals
+
+- Build reliable skills for GitHub-based software development.
+- Maintain reusable skills that can be shared across compatible AI agents.
+- Keep instructions, platform integration, and executable tools clearly separated.
+- Review and test every skill before treating it as stable.
+- Keep the library usable with free-tier AI tools through manual file sharing when native skill loading is unavailable.
+
+## Repository layout
+
+```text
+AI-Skills/
+├── .agents/
+│   └── skills/
+│       └── skill-creator/
+│           └── SKILL.md
+├── docs/
+│   └── PLATFORM-COMPATIBILITY.md
+├── standards/
+│   └── QUALITY-CHECKLIST.md
+├── templates/
+│   └── SKILL-TEMPLATE.md
+├── README.md
+└── CHANGELOG.md
+```
+
+### Where skills live
+
+Each skill has its own directory and a required `SKILL.md` file. Optional `scripts/`, `references/`, `assets/`, and `agents/` directories should be added only when the skill genuinely needs them.
+
+## First skill
+
+- **skill-creator** — helps design, write, review, and test new Agent Skills.
+
+## How to use this repository
+
+1. Browse `.agents/skills/` and open the skill you need.
+2. Read its `SKILL.md` and any referenced resources.
+3. Use the skill in an environment that supports Agent Skills, or provide the file contents as instructions in a normal chat when native skill loading is unavailable.
+4. Follow the skill's safety, permission, and verification requirements.
+
+## Compatibility
+
+The Agent Skills file format is portable, but automatic discovery, activation, tool access, and execution differ by platform and account. See [Platform Compatibility](docs/PLATFORM-COMPATIBILITY.md). A shared `SKILL.md` does not grant an AI agent access to GitHub or other external services.
+
+## Creating a skill
+
+Start with [the skill template](templates/SKILL-TEMPLATE.md), follow the [quality checklist](standards/QUALITY-CHECKLIST.md), and use `skill-creator` when available.
+
+## Language
+
+The repository uses English for canonical skill instructions to maximize portability. Persian explanations may be added where they help the repository owner, without changing required metadata fields.
+
+## License
+
+Unless a file states otherwise, this repository is licensed under the MIT License. See [LICENSE](LICENSE) when added.
