@@ -4,6 +4,8 @@ All notable repository changes are recorded here.
 
 ## 2026-12-07
 
+- Record execution and evaluation of all six canonical Skill Creator behavioral regression cases (SC-01–SC-06) in ChatGPT, with manual-loading method, per-case outcomes, and revision/evidence limitations; Meeting Notes Summarizer cases remain unexecuted.
+
 - Record six exploratory manual Skill Creator behavioral checks in ChatGPT as passed, with exact loading-method, revision, platform-evidence, and raw-test-log limitations; distinguish them from the canonical 13-case regression plan.
 
 - Fix escaped newline rendering in the behavioral-testing documentation and include the test plan in the documented repository tree.
