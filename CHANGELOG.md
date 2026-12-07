@@ -4,7 +4,7 @@ All notable repository changes are recorded here.
 
 ## 2026-12-07
 
-- Expand advisory quality review with conservative checks for empty sections, placeholder markers, vague directives, and workflows without explicit steps; correct section parsing and Markdown link detection, and add regression tests.
+- Expand advisory quality review with conservative checks for empty sections, placeholder markers, vague directives, and workflows without explicit steps; improve section parsing, Markdown link detection, quoted-text handling, and false-positive coverage.
 
 - Extend the read-only Skill Validator with non-blocking, heuristic quality-review suggestions for scope, inputs/outputs, workflow, boundaries/edge cases, and examples/tests.
 - Add unit tests for advisory quality checks and confirm that suggestions do not fail structural validation.
