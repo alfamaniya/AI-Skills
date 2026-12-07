@@ -4,6 +4,9 @@ All notable repository changes are recorded here.
 
 ## 2026-12-07
 
+- Extend the read-only Skill Validator with non-blocking, heuristic quality-review suggestions for scope, inputs/outputs, workflow, boundaries/edge cases, and examples/tests.
+- Add unit tests for advisory quality checks and confirm that suggestions do not fail structural validation.
+- Document the advisory review's limitations and non-blocking behavior in the README and test results.
 - Add a read-only Python Skill Validator with unit tests and a pinned development dependency range for PyYAML.
 - Add a GitHub Actions workflow to run validator unit tests and validate repository skills on pushes and pull requests to `main`, with manual dispatch support.
 - Record the first successful automated validation run in the test results.
