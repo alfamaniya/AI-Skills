@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK_PATTERN = re.compile(r"!\\[[^\\]]*\\]\\((<[^>]+>|[^)\\s]+)(?:\\s+[^)]*)?\\)")
+LINK_PATTERN = re.compile(r"!\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 FENCE_PATTERN = re.compile(r"^\s*((?:\x60){3,}|~{3,})")
 HEADING_PATTERN = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 PLACEHOLDER_PATTERN = re.compile(
