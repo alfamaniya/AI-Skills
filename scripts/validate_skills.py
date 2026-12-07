@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only validation of Agent Skill directories."""
+"""Read-only validation and advisory quality checks for Agent Skill directories."""
 from __future__ import annotations
 import argparse
 import re
@@ -11,6 +11,7 @@ import yaml
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 FENCE_PATTERN = re.compile(r"^\s*((?:\x60){3,}|~{3,})")
+HEADING_PATTERN = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 
 
 def strip_fenced_code(markdown: str) -> str:
@@ -108,6 +109,44 @@ def check_local_links(skill_file: Path, markdown: str) -> list[str]:
     return issues
 
 
+def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
+    """Return heuristic content-review suggestions; these never fail validation."""
+    visible_markdown = strip_fenced_code(markdown)
+    headings = [
+        match.group(1).strip().lower()
+        for line in visible_markdown.splitlines()
+        if (match := HEADING_PATTERN.match(line))
+    ]
+    heading_text = " ".join(headings)
+    body_text = visible_markdown.lower()
+    checks = [
+        (
+            re.search(r"\b(purpose|goal|objective)\b", heading_text)
+            and re.search(r"\b(scope|when to use|triggers?)\b", heading_text),
+            "purpose and activation scope",
+        ),
+        (
+            re.search(r"\b(inputs?|prerequisites?)\b", heading_text)
+            and re.search(r"\b(outputs?|deliverables?)\b", heading_text),
+            "inputs and expected outputs",
+        ),
+        (re.search(r"\b(workflow|procedure|steps?)\b", heading_text), "an actionable workflow"),
+        (
+            re.search(r"\b(non-goals?|boundaries|safety|limitations|edge cases?)\b", heading_text)
+            or re.search(r"\b(incomplete|ambiguous|conflicting|unavailable|error handling)\b", body_text),
+            "boundaries and edge-case handling",
+        ),
+        (
+            re.search(r"\b(examples?|tests?|acceptance|verification)\b", heading_text),
+            "an example, test, or verification guidance",
+        ),
+    ]
+    return [
+        f"{skill_file}: quality review suggestion — consider making {label} more explicit."
+        for present, label in checks if not present
+    ]
+
+
 def validate_skill(skill_file: Path) -> list[str]:
     metadata, issues = read_frontmatter(skill_file)
     try:
@@ -130,19 +169,40 @@ def validate_skills(skills_dir: Path) -> list[str]:
     return [issue for skill_file in skill_files for issue in validate_skill(skill_file)]
 
 
+def review_skill_quality(skills_dir: Path) -> list[str]:
+    """Collect advisory-only quality suggestions for every discovered skill."""
+    if not skills_dir.is_dir():
+        return []
+    suggestions: list[str] = []
+    for skill_file in sorted(skills_dir.rglob("SKILL.md")):
+        try:
+            markdown = skill_file.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue  # The structural validator reports the read error.
+        suggestions.extend(check_quality_advisories(skill_file, markdown))
+    return suggestions
+
+
 def main(argv: Iterable[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Read-only validation of Agent Skills.")
+    parser = argparse.ArgumentParser(description="Read-only validation and advisory review of Agent Skills.")
     parser.add_argument("--skills-dir", type=Path, default=Path(".agents/skills"),
                         help="Directory containing skill folders (default: .agents/skills)")
     args = parser.parse_args(argv)
     issues = validate_skills(args.skills_dir)
+    suggestions = review_skill_quality(args.skills_dir)
     if issues:
         print(f"Validation failed: {len(issues)} issue(s) found.")
         for issue in issues:
             print(f"- {issue}")
-        return 1
-    print(f"Validation passed: all skills under '{args.skills_dir}' are valid.")
-    return 0
+    else:
+        print(f"Validation passed: all skills under '{args.skills_dir}' are structurally valid.")
+    if suggestions:
+        print(f"\nQuality review suggestions (advisory only; do not fail validation): {len(suggestions)}")
+        for suggestion in suggestions:
+            print(f"- {suggestion}")
+    else:
+        print("\nNo structural quality-review suggestions detected.")
+    return 1 if issues else 0
 
 
 if __name__ == "__main__":
