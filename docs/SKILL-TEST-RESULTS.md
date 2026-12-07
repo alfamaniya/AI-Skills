@@ -29,28 +29,34 @@ The scenarios below were run manually in separate ChatGPT conversations by suppl
 
 ## Automated repository validation
 
-**Status:** First GitHub Actions run passed.
+**Status:** Latest validation run passed.
 
 - Workflow: [Validate Skills](../.github/workflows/validate-skills.yml)
-- Run: [#1 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47857064098)
+- Run: [#9 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47858805192)
 - Trigger: push to `main`
-- Commit tested: `a3adac92cac5f60c10b5ef754aa6a4c2a3bd356d`
+- Commit tested: `ebe0368ed9ed9c0e7fcb1df7a2059779d39fa5a8`
 - Result: GitHub Actions completed with conclusion `success`.
-- The workflow installs development dependencies, runs the unit test suite, and validates all skills under `.agents/skills/`.
+- The workflow ran the unit test suite and validated all skills under `.agents/skills/`.
 
 ## Advisory quality review
 
-The validator now emits non-blocking suggestions for five structural signals: purpose and activation scope; inputs and outputs; workflow; boundaries or edge-case handling; and examples, tests, or verification guidance.
+The initial advisory review checked five broad structural signals using headings and a small set of related terms. It was intentionally non-blocking and did not claim to assess meaning.
 
-These checks inspect headings and a small set of related terms. They cannot determine whether the instructions are correct, complete, safe, or behaviorally effective. A missing signal is a prompt for human review, not proof of a defect. Advisory suggestions do not affect the validation exit code or block GitHub Actions.
+The review has now been extended with conservative checks for:
+- Empty heading sections.
+- Common unfinished placeholders such as TODO, TBD, and FIXME (outside fenced code examples).
+- A small set of vague directive phrases that may need operational detail.
+- Workflow sections that have no visibly ordered or bulleted steps.
 
-Unit coverage added for missing signals, a skill with the expected section structure, and confirmation that advisory suggestions do not fail structural validation. The actual GitHub Actions result for this change is pending until the workflow completes.
+The original checks for purpose/scope, inputs/outputs, boundaries/edge cases, and examples/tests/verification remain. These are still heuristic signals: they cannot reliably judge semantic correctness, detect all contradictions, establish whether a safety rule is adequate, or prove that the skill behaves correctly at runtime. A suggestion is a prompt for human review, not proof of a defect. All suggestions remain advisory and do not affect the validator's exit code.
+
+Unit tests cover the new signals, exclusion of fenced code examples from placeholder detection, explicit workflow steps, and the non-blocking nature of quality suggestions. The current GitHub Actions result for this expanded review should be recorded only after its run completes.
 
 ## Overall assessment
 
 - The tested behavioral scenarios passed after the documented correction.
 - The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
-- The first automated repository-validation workflow run passed.
-- The new advisory quality checks are heuristic and require human review; they are not semantic or behavioral tests.
+- The previous automated repository-validation run completed successfully.
+- The expanded advisory checks are heuristic and require human review; they are not semantic or behavioral tests.
 - Manual behavioral tests remain limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
 - Do not interpret these results as a guarantee of correctness for every input or platform.
