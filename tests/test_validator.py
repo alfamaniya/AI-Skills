@@ -128,6 +128,11 @@ A representative example.
         suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
         self.assertFalse(any("ordered steps" in item for item in suggestions))
 
+    def test_quoted_antipattern_is_not_reported_as_vague_instruction(self):
+        skill_file = self.write_skill(body='## Guidance\nAvoid the phrase "handle appropriately" without defining behavior.\n')
+        suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
+        self.assertFalse(any("clarify vague directives" in item for item in suggestions))
+
 
 if __name__ == "__main__":
     unittest.main()
