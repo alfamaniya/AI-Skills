@@ -4,6 +4,8 @@ All notable repository changes are recorded here.
 
 ## 2026-12-07
 
+- Fix escaped newline rendering in the behavioral-testing documentation and include the test plan in the documented repository tree.
+
 - Add a repeatable behavioral test plan with 13 manual regression cases for Skill Creator and Meeting Notes Summarizer, including explicit pass criteria and execution-recording rules.
 
 - Expand advisory quality review with conservative checks for empty sections, placeholder markers, vague directives, and workflows without explicit steps; improve section parsing, Markdown link detection, quoted-text handling, and false-positive coverage.
