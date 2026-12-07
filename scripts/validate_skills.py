@@ -154,8 +154,8 @@ def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
             "purpose and activation scope",
         ),
         (
-            re.search(r"\b(inputs?|prerequisites?)\b", heading_text)
-            and re.search(r"\b(outputs?|deliverables?)\b", heading_text),
+            (re.search(r"\b(inputs?|prerequisites?)\b", heading_text) or re.search(r"\b(inputs?|prerequisites?)\b", body_text))
+            and (re.search(r"\b(outputs?|deliverables?)\b", heading_text) or re.search(r"\b(outputs?|deliverables?)\b", body_text)),
             "inputs and expected outputs",
         ),
         (re.search(r"\b(workflow|procedure|steps?)\b", heading_text), "an actionable workflow"),
@@ -185,7 +185,8 @@ def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
             f"{skill_file}: quality review suggestion — replace placeholder or TODO text with completed instructions."
         )
 
-    if VAGUE_INSTRUCTION_PATTERN.search(visible_markdown):
+    unquoted_text = re.sub(r'"[^"\n]*"', "", visible_markdown)
+    if VAGUE_INSTRUCTION_PATTERN.search(unquoted_text):
         suggestions.append(
             f"{skill_file}: quality review suggestion — clarify vague directives with observable actions or decision rules."
         )
