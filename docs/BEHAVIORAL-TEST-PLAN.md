@@ -228,7 +228,7 @@ Do not combine results from different host surfaces into one platform-wide claim
 
 ## Execution record
 
-The six Skill Creator cases (SC-01–SC-06) were manually executed and evaluated in ChatGPT on 2026-12-07; see [Skill Test Results](SKILL-TEST-RESULTS.md) for per-case outcomes and evidence limitations. The seven Meeting Notes Summarizer cases (MN-01–MN-07) remain **designed, not executed**.
+The six Skill Creator cases (SC-01–SC-06) and all seven Meeting Notes Summarizer cases (MN-01–MN-07) were manually executed and evaluated in ChatGPT on 2026-12-07; see [Skill Test Results](SKILL-TEST-RESULTS.md) for per-case outcomes and evidence limitations. All 13 canonical cases are evaluated as Pass.
 
 For every execution, use the test report template at `.agents/skills/skill-creator/references/TEST-REPORT-TEMPLATE.md`. Record each case independently; do not infer a pass from a related test.
 
