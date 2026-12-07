@@ -2,7 +2,11 @@
 from pathlib import Path
 import tempfile
 import unittest
-from scripts.validate_skills import validate_skills
+from scripts.validate_skills import (
+    check_quality_advisories,
+    review_skill_quality,
+    validate_skills,
+)
 
 
 class ValidateSkillsTests(unittest.TestCase):
@@ -59,6 +63,38 @@ class ValidateSkillsTests(unittest.TestCase):
     def test_no_skills_is_reported(self):
         issues = validate_skills(self.skills_dir)
         self.assertTrue(any("No SKILL.md files found" in x for x in issues))
+
+    def test_quality_advisories_flag_missing_sections(self):
+        skill_file = self.write_skill(body="# A title\n")
+        suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
+        self.assertEqual(len(suggestions), 5)
+        self.assertTrue(all("quality review suggestion" in item for item in suggestions))
+
+    def test_complete_skill_has_no_structural_quality_advisories(self):
+        skill_file = self.write_skill(body="""# Sample Skill
+## Purpose
+A clear purpose.
+## When to use
+Use for this task.
+## Inputs and prerequisites
+Provide source material.
+## Workflow
+1. Inspect input.
+2. Produce the result.
+## Output
+Return a structured result.
+## Safety and boundaries
+Handle missing and ambiguous information.
+## Example
+A representative example.
+""")
+        suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
+        self.assertEqual(suggestions, [])
+
+    def test_quality_suggestions_do_not_fail_structural_validation(self):
+        self.write_skill(body="# Title only\n")
+        self.assertEqual(validate_skills(self.skills_dir), [])
+        self.assertEqual(len(review_skill_quality(self.skills_dir)), 5)
 
 
 if __name__ == "__main__":
