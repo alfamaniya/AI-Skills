@@ -19,7 +19,7 @@ PLACEHOLDER_PATTERN = re.compile(
     re.IGNORECASE,
 )
 VAGUE_INSTRUCTION_PATTERN = re.compile(
-    r"\b(handle\b.{0,40}\bappropriately|as appropriate|as needed|when necessary|etc\.)\b",
+    r"\b(handle\b.{0,40}\bappropriately|as needed|when necessary|etc\.)\b",
     re.IGNORECASE,
 )
 
