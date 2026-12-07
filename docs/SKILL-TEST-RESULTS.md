@@ -32,9 +32,9 @@ The scenarios below were run manually in separate ChatGPT conversations by suppl
 **Status:** Latest validation run passed.
 
 - Workflow: [Validate Skills](../.github/workflows/validate-skills.yml)
-- Run: [#9 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47858805192)
+- Run: [#22 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47859754157)
 - Trigger: push to `main`
-- Commit tested: `ebe0368ed9ed9c0e7fcb1df7a2059779d39fa5a8`
+- Commit tested: `a0cd57625697e97753a888199989885819f503fa`
 - Result: GitHub Actions completed with conclusion `success`.
 - The workflow ran the unit test suite and validated all skills under `.agents/skills/`.
 
@@ -50,13 +50,13 @@ The review has now been extended with conservative checks for:
 
 The original checks for purpose/scope, inputs/outputs, boundaries/edge cases, and examples/tests/verification remain. These are still heuristic signals: they cannot reliably judge semantic correctness, detect all contradictions, establish whether a safety rule is adequate, or prove that the skill behaves correctly at runtime. A suggestion is a prompt for human review, not proof of a defect. All suggestions remain advisory and do not affect the validator's exit code.
 
-The 15-test unit suite covers structural validation, local-link detection, empty sections, placeholder detection (including exclusion of fenced code examples), vague directives, explicit workflow steps, and the non-blocking nature of quality suggestions. The current GitHub Actions result for this expanded review should be recorded only after its run completes.
+The 16-test unit suite covers structural validation, local-link detection, empty sections, placeholder detection (including exclusion of fenced code examples), vague directives, explicit workflow steps, and the non-blocking nature of quality suggestions. The latest completed workflow run is recorded below; subsequent code changes still require their own completed CI result.
 
 ## Overall assessment
 
 - The tested behavioral scenarios passed after the documented correction.
 - The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
 - The previous automated repository-validation run completed successfully.
-- The expanded advisory checks are heuristic and require human review; they are not semantic or behavioral tests.
+- The expanded advisory checks are heuristic and require human review; they are not semantic or behavioral tests. Run #22 completed successfully with 15 tests; a later refinement to reduce false positives and its added regression test is awaiting its own CI run.
 - Manual behavioral tests remain limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
 - Do not interpret these results as a guarantee of correctness for every input or platform.
