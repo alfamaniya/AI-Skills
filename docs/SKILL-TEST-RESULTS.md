@@ -50,7 +50,7 @@ The review has now been extended with conservative checks for:
 
 The original checks for purpose/scope, inputs/outputs, boundaries/edge cases, and examples/tests/verification remain. These are still heuristic signals: they cannot reliably judge semantic correctness, detect all contradictions, establish whether a safety rule is adequate, or prove that the skill behaves correctly at runtime. A suggestion is a prompt for human review, not proof of a defect. All suggestions remain advisory and do not affect the validator's exit code.
 
-Unit tests cover the new signals, exclusion of fenced code examples from placeholder detection, explicit workflow steps, and the non-blocking nature of quality suggestions. The current GitHub Actions result for this expanded review should be recorded only after its run completes.
+The 15-test unit suite covers structural validation, local-link detection, empty sections, placeholder detection (including exclusion of fenced code examples), vague directives, explicit workflow steps, and the non-blocking nature of quality suggestions. The current GitHub Actions result for this expanded review should be recorded only after its run completes.
 
 ## Overall assessment
 
