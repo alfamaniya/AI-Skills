@@ -54,7 +54,7 @@ The 16-test unit suite covers structural validation, local-link detection, empty
 
 ## Behavioral test plan
 
-A repeatable manual regression plan is available in [BEHAVIORAL-TEST-PLAN.md](BEHAVIORAL-TEST-PLAN.md). It defines six cases for Skill Creator and seven for Meeting Notes Summarizer, including expected behavior and pass/fail criteria. These 13 cases are **designed, not executed**; they must be run in a real AI host and recorded individually. The automated GitHub Actions workflow does not execute these model-behavior tests.
+A repeatable manual regression plan is available in [BEHAVIORAL-TEST-PLAN.md](BEHAVIORAL-TEST-PLAN.md). It defines six cases for Skill Creator and seven for Meeting Notes Summarizer, including expected behavior and pass/fail criteria. All 13 canonical cases have now been manually executed and evaluated in ChatGPT; see the per-case records below and the execution limitations noted there. The automated GitHub Actions workflow does not execute these model-behavior tests.
 
 ## Overall assessment
 
