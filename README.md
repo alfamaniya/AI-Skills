@@ -18,10 +18,16 @@ The repository is designed around the open Agent Skills format. Its canonical sk
 AI-Skills/
 ├── .agents/
 │   └── skills/
-│       └── skill-creator/
+│       ├── skill-creator/
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       ├── QUALITY-CRITERIA.md
+│       │       └── TEST-REPORT-TEMPLATE.md
+│       └── meeting-notes-summarizer/
 │           └── SKILL.md
 ├── docs/
-│   └── PLATFORM-COMPATIBILITY.md
+│   ├── PLATFORM-COMPATIBILITY.md
+│   └── SKILL-TEST-RESULTS.md
 ├── standards/
 │   └── QUALITY-CHECKLIST.md
 ├── templates/
@@ -30,13 +36,10 @@ AI-Skills/
 └── CHANGELOG.md
 ```
 
-### Where skills live
+## Available skills
 
-Each skill has its own directory and a required `SKILL.md` file. Optional `scripts/`, `references/`, `assets/`, and `agents/` directories should be added only when the skill genuinely needs them.
-
-## First skill
-
-- **skill-creator** — helps design, write, review, and test new Agent Skills.
+- **[skill-creator](.agents/skills/skill-creator/SKILL.md)** — designs, audits, tests, and improves focused, reusable Agent Skills. Its supporting references define review criteria and a consistent test-report format.
+- **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts one or more meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.
 
 ## How to use this repository
 
@@ -44,6 +47,7 @@ Each skill has its own directory and a required `SKILL.md` file. Optional `scrip
 2. Read its `SKILL.md` and any referenced resources.
 3. Use the skill in an environment that supports Agent Skills, or provide the file contents as instructions in a normal chat when native skill loading is unavailable.
 4. Follow the skill's safety, permission, and verification requirements.
+5. Check [the recorded test results](docs/SKILL-TEST-RESULTS.md) before treating a skill as validated.
 
 ## Compatibility
 
@@ -51,7 +55,7 @@ The Agent Skills file format is portable, but automatic discovery, activation, t
 
 ## Creating a skill
 
-Start with [the skill template](templates/SKILL-TEMPLATE.md), follow the [quality checklist](standards/QUALITY-CHECKLIST.md), and use `skill-creator` when available.
+Start with [the skill template](templates/SKILL-TEMPLATE.md), follow the [quality checklist](standards/QUALITY-CHECKLIST.md), and use [skill-creator](.agents/skills/skill-creator/SKILL.md) when available.
 
 ## Language
 
