@@ -52,7 +52,11 @@ The original checks for purpose/scope, inputs/outputs, boundaries/edge cases, an
 
 The 16-test unit suite covers structural validation, local-link detection, empty sections, placeholder detection (including exclusion of fenced code examples), vague directives, explicit workflow steps, and the non-blocking nature of quality suggestions. Run #29 completed successfully: all 16 unit tests passed, structural validation passed, and the advisory review reported no suggestions for the repository's current skills.
 
-## Behavioral test plan\n\nA repeatable manual regression plan is available in [BEHAVIORAL-TEST-PLAN.md](BEHAVIORAL-TEST-PLAN.md). It defines six cases for Skill Creator and seven for Meeting Notes Summarizer, including expected behavior and pass/fail criteria. These 13 cases are **designed, not executed**; they must be run in a real AI host and recorded individually. The automated GitHub Actions workflow does not execute these model-behavior tests.\n\n## Overall assessment
+## Behavioral test plan
+
+A repeatable manual regression plan is available in [BEHAVIORAL-TEST-PLAN.md](BEHAVIORAL-TEST-PLAN.md). It defines six cases for Skill Creator and seven for Meeting Notes Summarizer, including expected behavior and pass/fail criteria. These 13 cases are **designed, not executed**; they must be run in a real AI host and recorded individually. The automated GitHub Actions workflow does not execute these model-behavior tests.
+
+## Overall assessment
 
 - The tested behavioral scenarios passed after the documented correction.
 - The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
