@@ -59,4 +59,4 @@ The repository uses English for canonical skill instructions to maximize portabi
 
 ## License
 
-Unless a file states otherwise, this repository is licensed under the MIT License. See [LICENSE](LICENSE) when added.
+No license file has been added yet. Until a license is added, do not assume permission to reuse or redistribute repository contents.
