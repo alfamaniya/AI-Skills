@@ -43,33 +43,23 @@ def strip_fenced_code(markdown: str) -> str:
 
 
 def extract_sections(markdown: str) -> list[tuple[int, str, str]]:
-    """Extract heading sections, ending each section at the next same-or-higher heading."""
-    visible = strip_fenced_code(markdown)
-    lines = visible.splitlines()
-    sections: list[tuple[int, str, str]] = []
-    current: tuple[int, str] | None = None
-    body: list[str] = []
-
-    def save() -> None:
-        if current is not None:
-            sections.append((current[0], current[1], "\n".join(body).strip()))
-
-    for line in lines:
+    """Extract every heading section, ending at the next same-or-higher heading."""
+    lines = strip_fenced_code(markdown).splitlines()
+    heading_rows: list[tuple[int, int, str]] = []
+    for index, line in enumerate(lines):
         match = HEADING_PATTERN.match(line)
         if match:
-            level = len(match.group(1))
-            if current is not None and level <= current[0]:
-                save()
-                current = None
-                body = []
-            if current is None:
-                current = (level, match.group(2).strip())
-                body = []
-            else:
-                body.append(line)
-        elif current is not None:
-            body.append(line)
-    save()
+            heading_rows.append((index, len(match.group(1)), match.group(2).strip()))
+
+    sections: list[tuple[int, str, str]] = []
+    for position, (line_index, level, heading) in enumerate(heading_rows):
+        end_index = len(lines)
+        for next_index, next_level, _ in heading_rows[position + 1:]:
+            if next_level <= level:
+                end_index = next_index
+                break
+        content = "\n".join(lines[line_index + 1:end_index]).strip()
+        sections.append((level, heading, content))
     return sections
 
 
