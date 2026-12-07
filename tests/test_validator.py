@@ -71,7 +71,7 @@ class ValidateSkillsTests(unittest.TestCase):
         self.assertEqual(len(suggestions), 5)
         self.assertTrue(all("quality review suggestion" in item for item in suggestions))
 
-    def test_complete_skill_has_no_structural_quality_advisories(self):
+    def test_complete_skill_has_no_quality_advisories(self):
         skill_file = self.write_skill(body="""# Sample Skill
 ## Purpose
 A clear purpose.
@@ -102,15 +102,16 @@ A representative example.
         suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
         self.assertTrue(any("section 'Purpose' has no content" in item for item in suggestions))
 
-    def test_placeholders_are_flagged_but_code_examples_are_ignored(self):
-        skill_file = self.write_skill(body="""## Instructions
-TODO: define the required behavior.
-\x60\x60\x60text
-TODO: this is an example literal and should be ignored.
-\x60\x60\x60
-""")
+    def test_placeholders_are_flagged(self):
+        skill_file = self.write_skill(body="## Instructions\nTODO: define the required behavior.\n")
         suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
         self.assertTrue(any("placeholder or TODO" in item for item in suggestions))
+
+    def test_placeholder_text_inside_fenced_code_is_ignored(self):
+        fence = chr(96) * 3
+        skill_file = self.write_skill(body=f"## Example\n{fence}text\nTODO: literal example\n{fence}\n")
+        suggestions = check_quality_advisories(skill_file, skill_file.read_text(encoding="utf-8"))
+        self.assertFalse(any("placeholder or TODO" in item for item in suggestions))
 
     def test_vague_directives_are_flagged(self):
         skill_file = self.write_skill(body="## Instructions\nHandle errors appropriately.\n")
@@ -128,28 +129,5 @@ TODO: this is an example literal and should be ignored.
         self.assertFalse(any("ordered steps" in item for item in suggestions))
 
 
-if __[... ELLIPSIZATION ...]**Status:** First GitHub Actions run passed.
-
-- Workflow: [Validate Skills](../.github/workflows/validate-skills.yml)
-- Run: [#1 — successful](https://github.com/alfamaniya/AI-Skills/actions/runs/47857064098)
-- Trigger: push to `main`
-- Commit tested: `a3adac92cac5f60c10b5ef754aa6a4c2a3bd356d`
-- Result: GitHub Actions completed with conclusion `success`.
-- The workflow installs development dependencies, runs the unit test suite, and validates all skills under `.agents/skills/`.
-
-## Advisory quality review
-
-The validator now emits non-blocking suggestions for five structural signals: purpose and activation scope; inputs and outputs; workflow; boundaries or edge-case handling; and examples, tests, or verification guidance.
-
-These checks inspect headings and a small set of related terms. They cannot determine whether the instructions are correct, complete, safe, or behaviorally effective. A missing signal is a prompt for human review, not proof of a defect. Advisory suggestions do not affect the validation exit code or block GitHub Actions.
-
-Unit coverage added for missing signals, a skill with the expected section structure, and confirmation that advisory suggestions do not fail structural validation. The actual GitHub Actions result for this change is pending until the workflow completes.
-
-## Overall assessment
-
-- The tested behavioral scenarios passed after the documented correction.
-- The Meeting Notes Summarizer's priority-provenance correction was explicitly retested.
-- The first automated repository-validation workflow run passed.
-- The new advisory quality checks are heuristic and require human review; they are not semantic or behavioral tests.
-- Manual behavioral tests remain limited to the supplied scenarios; broader edge-case and cross-platform testing remains outstanding.
-- Do not interpret these results as a guarantee of correctness for every input or platform.
+if __name__ == "__main__":
+    unittest.main()
