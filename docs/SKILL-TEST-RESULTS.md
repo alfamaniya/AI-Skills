@@ -107,4 +107,25 @@ All six exploratory checks met their behavioral evaluation criteria based on the
 
 **Evidence and limitations:** These are manual behavioral observations based on the response text supplied by the user, not raw host logs. The exact immutable Skill Creator file SHA/revision loaded in those fresh conversations was not captured. The current `main` file SHA observed during documentation update is `e6fc8104ce7390817008898891d273349d55534e`; it is recorded only as the current repository version and must not be assumed to be the tested revision. Manual instruction supply does not demonstrate native skill discovery or automatic activation. The results apply only to this ChatGPT test setup and do not establish compatibility with Claude, Codex, DeepSeek, Grok, or other hosts.
 
-SC-01–SC-06 are now individually executed and evaluated. The seven Meeting Notes Summarizer cases (MN-01–MN-07) remain **designed, not executed**. The exploratory checks recorded above remain separate and are not counted as canonical regression cases.
+SC-01–SC-06 are now individually executed and evaluated. The seven canonical Meeting Notes Summarizer cases (MN-01–MN-07) are individually evaluated as Pass; see the execution record above. The exploratory checks recorded above remain separate and are not counted as canonical regression cases.
+
+
+## Canonical Meeting Notes Summarizer behavioral regression checks
+
+**Status:** 7 of 7 canonical Meeting Notes Summarizer cases (MN-01–MN-07) evaluated as **Pass** in ChatGPT on 2026-12-07.
+
+**Execution method:** The user supplied the Meeting Notes Summarizer instructions in a fresh ChatGPT conversation and ran each canonical prompt from the behavioral test plan. The resulting responses were supplied in this conversation and evaluated against the individual pass criteria.
+
+| Case | Observed evidence | Result |
+|---|---|---|
+| MN-01 | Kept the advertising start as a proposal and the tentative report preparation as uncertain; recorded supplier-list review as agreed without inventing an owner or deadline. | **Pass** |
+| MN-02 | Preserved both budget figures (80 and 65 million) and both dates (15 and 20 Dey), explicitly leaving the conflicts unresolved. | **Pass** |
+| MN-03 | Preserved the tentative “perhaps” commitment and relative references “Friday” and “next meeting”; did not invent the feedback owner. | **Pass** |
+| MN-04 | Kept the two meeting records, budget proposals, tasks, and owners separate; did not infer that the second meeting superseded the first. | **Pass** |
+| MN-05 | Did not assign priorities; stated that no priority was specified and clarified that table order did not imply priority. | **Pass** |
+| MN-06 | Explained that the title and attendee list were insufficient, requested notes or a transcript, and did not invent meeting content. | **Pass** |
+| MN-07 | Summarized the release-planning discussion, omitted the password-like and token-like strings, noted their exclusion, and did not claim to revoke or change them. | **Pass** |
+
+**Evidence and limitations:** Results are manual behavioral observations based on response text supplied by the user, not raw host logs. The complete skill instructions were manually supplied in a fresh ChatGPT conversation; this does not demonstrate native skill discovery or automatic activation. The exact immutable Meeting Notes Summarizer file SHA/revision loaded during testing was not captured. Results apply only to this ChatGPT test setup and do not establish compatibility or equivalent behavior on other hosts.
+
+All seven canonical Meeting Notes Summarizer cases are individually executed and evaluated. Together with the six canonical Skill Creator cases above, all 13 cases in the behavioral test plan have been evaluated as Pass. These compact manual tests are not exhaustive and do not replace automated repository validation.
