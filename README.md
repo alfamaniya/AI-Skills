@@ -25,13 +25,21 @@ AI-Skills/
 │       │       └── TEST-REPORT-TEMPLATE.md
 │       └── meeting-notes-summarizer/
 │           └── SKILL.md
+├── .github/
+│   └── workflows/
+│       └── validate-skills.yml
 ├── docs/
 │   ├── PLATFORM-COMPATIBILITY.md
 │   └── SKILL-TEST-RESULTS.md
+├── scripts/
+│   └── validate_skills.py
 ├── standards/
 │   └── QUALITY-CHECKLIST.md
 ├── templates/
 │   └── SKILL-TEMPLATE.md
+├── tests/
+│   └── test_validator.py
+├── requirements-dev.txt
 ├── README.md
 └── CHANGELOG.md
 ```
@@ -40,6 +48,16 @@ AI-Skills/
 
 - **[skill-creator](.agents/skills/skill-creator/SKILL.md)** — designs, audits, tests, and improves focused, reusable Agent Skills. Its supporting references define review criteria and a consistent test-report format.
 - **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts one or more meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.
+
+## Automated validation
+
+The repository includes a read-only Python validator and a GitHub Actions workflow.
+
+- The validator checks skill frontmatter, metadata constraints, folder/name consistency, local Markdown links, and fenced code blocks.
+- Unit tests are in `tests/test_validator.py`.
+- GitHub Actions runs the unit tests and validates all skills on pushes and pull requests targeting `main`; it can also be started manually.
+- The validator reports issues but does not modify skill files.
+- See [the workflow](.github/workflows/validate-skills.yml) and [recorded test results](docs/SKILL-TEST-RESULTS.md).
 
 ## How to use this repository
 
