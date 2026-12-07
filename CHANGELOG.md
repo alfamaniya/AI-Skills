@@ -4,6 +4,8 @@ All notable repository changes are recorded here.
 
 ## 2026-12-07
 
+- Record six exploratory manual Skill Creator behavioral checks in ChatGPT as passed, with exact loading-method, revision, platform-evidence, and raw-test-log limitations; distinguish them from the canonical 13-case regression plan.
+
 - Fix escaped newline rendering in the behavioral-testing documentation and include the test plan in the documented repository tree.
 
 - Add a repeatable behavioral test plan with 13 manual regression cases for Skill Creator and Meeting Notes Summarizer, including explicit pass criteria and execution-recording rules.
