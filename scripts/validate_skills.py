@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 """Read-only validation and advisory quality checks for Agent Skill directories."""
 from __future__ import annotations
+
 import argparse
 import re
 from pathlib import Path
 from typing import Iterable
 from urllib.parse import unquote, urlsplit
+
 import yaml
 
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK_PATTERN = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
+LINK_PATTERN = re.compile(r"!?[[^]]*]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 FENCE_PATTERN = re.compile(r"^\s*((?:\x60){3,}|~{3,})")
-HEADING_PATTERN = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
+HEADING_PATTERN = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
+PLACEHOLDER_PATTERN = re.compile(
+    r"\b(TODO|TBD|FIXME|lorem ipsum|to be determined|insert (?:text|content|example) here)\b",
+    re.IGNORECASE,
+)
+VAGUE_INSTRUCTION_PATTERN = re.compile(
+    r"\b(handle appropriately|as appropriate|as needed|when necessary|etc\.)\b",
+    re.IGNORECASE,
+)
 
 
 def strip_fenced_code(markdown: str) -> str:
@@ -30,6 +40,37 @@ def strip_fenced_code(markdown: str) -> str:
         if fence_char is None:
             output.append(line)
     return "\n".join(output)
+
+
+def extract_sections(markdown: str) -> list[tuple[int, str, str]]:
+    """Extract heading sections, ending each section at the next same-or-higher heading."""
+    visible = strip_fenced_code(markdown)
+    lines = visible.splitlines()
+    sections: list[tuple[int, str, str]] = []
+    current: tuple[int, str] | None = None
+    body: list[str] = []
+
+    def save() -> None:
+        if current is not None:
+            sections.append((current[0], current[1], "\n".join(body).strip()))
+
+    for line in lines:
+        match = HEADING_PATTERN.match(line)
+        if match:
+            level = len(match.group(1))
+            if current is not None and level <= current[0]:
+                save()
+                current = None
+                body = []
+            if current is None:
+                current = (level, match.group(2).strip())
+                body = []
+            else:
+                body.append(line)
+        elif current is not None:
+            body.append(line)
+    save()
+    return sections
 
 
 def check_code_fences(markdown: str, path: Path) -> list[str]:
@@ -110,13 +151,10 @@ def check_local_links(skill_file: Path, markdown: str) -> list[str]:
 
 
 def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
-    """Return heuristic content-review suggestions; these never fail validation."""
+    """Return conservative, heuristic content-review suggestions; never fail validation."""
     visible_markdown = strip_fenced_code(markdown)
-    headings = [
-        match.group(1).strip().lower()
-        for line in visible_markdown.splitlines()
-        if (match := HEADING_PATTERN.match(line))
-    ]
+    sections = extract_sections(markdown)
+    headings = [heading.lower() for _, heading, _ in sections]
     heading_text = " ".join(headings)
     body_text = visible_markdown.lower()
     checks = [
@@ -141,10 +179,40 @@ def check_quality_advisories(skill_file: Path, markdown: str) -> list[str]:
             "an example, test, or verification guidance",
         ),
     ]
-    return [
+    suggestions = [
         f"{skill_file}: quality review suggestion — consider making {label} more explicit."
         for present, label in checks if not present
     ]
+
+    for _, heading, content in sections:
+        if not content:
+            suggestions.append(
+                f"{skill_file}: quality review suggestion — section '{heading}' has no content."
+            )
+
+    if PLACEHOLDER_PATTERN.search(visible_markdown):
+        suggestions.append(
+            f"{skill_file}: quality review suggestion — replace placeholder or TODO text with completed instructions."
+        )
+
+    if VAGUE_INSTRUCTION_PATTERN.search(visible_markdown):
+        suggestions.append(
+            f"{skill_file}: quality review suggestion — clarify vague directives with observable actions or decision rules."
+        )
+
+    workflow_sections = [
+        content for _, heading, content in sections
+        if re.search(r"\b(workflow|procedure|steps?)\b", heading, re.IGNORECASE)
+    ]
+    if workflow_sections and not any(
+        re.search(r"^\s*(?:\d+[.)]|[-*+]\s+)\S", content, re.MULTILINE)
+        for content in workflow_sections
+    ):
+        suggestions.append(
+            f"{skill_file}: quality review suggestion — express the workflow as ordered steps or clearly sequenced actions."
+        )
+
+    return suggestions
 
 
 def validate_skill(skill_file: Path) -> list[str]:
@@ -201,7 +269,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         for suggestion in suggestions:
             print(f"- {suggestion}")
     else:
-        print("\nNo structural quality-review suggestions detected.")
+        print("\nNo quality-review suggestions detected by the heuristic checks.")
     return 1 if issues else 0
 
 
