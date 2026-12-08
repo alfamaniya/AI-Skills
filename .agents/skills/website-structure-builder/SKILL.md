@@ -139,7 +139,12 @@ Never create or edit multiple implementation files simultaneously, even if the t
 - Work only in the project location and scope established by the user.
 - Read existing content before editing; preserve unrelated behavior.
 - Check references before moving, renaming, or removing files.
-- Ask for explicit confirmation before deleting files, overwriting substantial existing content, or performing irreversible or materially risky operations.
+- **Approval is a separate gate, not an inference from the cleanup goal.** Broad requests such as “clean up,” “remove duplicates,” “organize,” or “use your judgment” authorize inspection and recommendations, not execution of a specific destructive operation.
+- Before deleting, overwriting substantial content, renaming, or moving an existing project file, present the exact path(s), evidence, references/dependencies, expected consequences, and recovery/rollback plan; then stop and wait for the user's explicit approval for those exact operation(s).
+- Approval to create a temporary test/duplicate fixture does **not** imply approval to delete it later. Treat fixture cleanup as a separate deletion and request approval unless the user explicitly authorized that exact cleanup in advance.
+- Do not interpret silence, a request to “continue,” approval of the audit, or approval of unrelated steps as approval to perform a destructive operation.
+- After approval, perform only the approved operation(s), one file per step, and verify the result.
+- Do not install dependencies or introduce external libraries.
 - Do not install dependencies or introduce external libraries.
 - Do not modify unrelated files or add framework/build configuration.
 
