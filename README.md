@@ -55,7 +55,7 @@ AI-Skills/
 
 ## Behavioral testing
 
-- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions.
+- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions. The current `website-structure-builder` manual suite has 2 evaluated passes (WSB-01 and WSB-02); results and evidence limitations are recorded in [Skill Test Results](docs/SKILL-TEST-RESULTS.md). WSB-03, which checks explicit approval before destructive cleanup, is designed but not yet executed.
 
 ## Automated validation
 
