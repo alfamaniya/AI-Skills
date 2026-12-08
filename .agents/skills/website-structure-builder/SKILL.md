@@ -145,7 +145,6 @@ Never create or edit multiple implementation files simultaneously, even if the t
 - Do not interpret silence, a request to “continue,” approval of the audit, or approval of unrelated steps as approval to perform a destructive operation.
 - After approval, perform only the approved operation(s), one file per step, and verify the result.
 - Do not install dependencies or introduce external libraries.
-- Do not install dependencies or introduce external libraries.
 - Do not modify unrelated files or add framework/build configuration.
 
 ### 6. Verify the completed website
