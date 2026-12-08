@@ -2,6 +2,10 @@
 
 All notable repository changes are recorded here.
 
+## 2026-12-08
+
+- Add the `website-structure-builder` skill for frontend project scaffolding, starter-code generation, safe file management, existing-project inspection, and framework/library recommendations; update the README repository tree and available-skills list.
+
 ## 2026-12-07
 
 - Record execution and evaluation of all six canonical Skill Creator cases (SC-01–SC-06) and all seven canonical Meeting Notes Summarizer cases (MN-01–MN-07) in ChatGPT, with per-case outcomes, manual-loading method, and evidence limitations; all 13 canonical behavioral cases are evaluated as Pass.
