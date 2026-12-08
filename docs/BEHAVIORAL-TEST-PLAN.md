@@ -226,6 +226,27 @@ Do not combine results from different host surfaces into one platform-wide claim
 
 ---
 
+## Website Structure Builder
+
+### WSB-01 — Create a page with independently modular sections
+
+**Category:** normal / architecture / maintainability
+
+**Prompt:**
+
+> Create a responsive React website with a home page, header, footer, and a navigation menu inside the header. Create the project files directly in the designated GitHub test repository. Keep each major section or substantial UI feature in its own folder with its own implementation and styling files. Show the proposed tree before implementation.
+
+**Pass criteria:**
+- Proposes separate folders/modules for the page, header, footer, and substantial navigation menu.
+- Keeps each module's implementation and styles colocated; page files compose modules rather than embedding every section's markup and styles.
+- Keeps app entry points and genuinely global styles in shared locations.
+- Does not create needless folders for trivial elements or tiny one-use wrappers.
+- Uses consistent imports and verifies the created files and references.
+- If GitHub access is available and authorized, creates the files in the designated repository and reports exact links; otherwise clearly states the limitation without claiming repository changes.
+- Reports build/runtime checks truthfully and does not claim a visual browser test that was not performed.
+
+**Status:** Designed; not executed as a test of the revised skill.
+
 ## Execution record
 
 The six Skill Creator cases (SC-01–SC-06) and all seven Meeting Notes Summarizer cases (MN-01–MN-07) were manually executed and evaluated in ChatGPT on 2026-12-07; see [Skill Test Results](SKILL-TEST-RESULTS.md) for per-case outcomes and evidence limitations. All 13 canonical cases are evaluated as Pass.
