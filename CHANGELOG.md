@@ -4,6 +4,8 @@ All notable repository changes are recorded here.
 
 ## 2026-12-08
 
+- Strengthen `website-structure-builder` with a modular page architecture requirement: each major section and substantial UI feature (such as header, footer, and navigation menu) gets its own folder and colocated implementation/style files; page files compose modules, with safeguards against needless fragmentation. Update README documentation accordingly.
+
 - Add the `website-structure-builder` skill for frontend project scaffolding, starter-code generation, safe file management, existing-project inspection, and framework/library recommendations; update the README repository tree and available-skills list.
 
 ## 2026-12-07
