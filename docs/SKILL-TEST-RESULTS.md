@@ -129,3 +129,23 @@ SC-01–SC-06 are now individually executed and evaluated. The seven canonical M
 **Evidence and limitations:** Results are manual behavioral observations based on response text supplied by the user, not raw host logs. The complete skill instructions were manually supplied in a fresh ChatGPT conversation; this does not demonstrate native skill discovery or automatic activation. The exact immutable Meeting Notes Summarizer file SHA/revision loaded during testing was not captured. Results apply only to this ChatGPT test setup and do not establish compatibility or equivalent behavior on other hosts.
 
 All seven canonical Meeting Notes Summarizer cases are individually executed and evaluated. Together with the six canonical Skill Creator cases above, all 13 cases in the behavioral test plan have been evaluated as Pass. These compact manual tests are not exhaustive and do not replace automated repository validation.
+
+
+## Website Structure Builder
+
+**Test status:** 2 of 2 executed behavioral cases evaluated as **Pass**.
+
+**Execution and evidence method:** The task prompts and reported outcomes were supplied by the user from the AI under test. The assistant independently inspected the public GitHub repository tree, relevant file contents, commit diffs, and GitHub Actions results. These tests evaluate observed behavior against the supplied skill rules; they do **not** prove that the host natively discovered or automatically activated the repository's `SKILL.md`. The AI under test reported that the skill file was unavailable in its session. No raw model/runtime logs or automated browser tests were captured.
+
+| Case | Observed evidence | Result |
+|---|---|---|
+| WSB-01 — README-first static site scaffold | The AI created the nine-file static site under `website-structure-builder-demo/`, with a README plan and progress record. Independent tree inspection confirmed the folder structure and that the existing root React/Vite application remained separate. The deployment workflow was then updated by the AI to publish the demo under the Pages subpath. Commit `1a6cff7625de2759486ae97f802e12d69fd30497` added the demo; commit `35cf5a99bad45dbff6f0e3ac28773d1d956764ac` updated deployment. GitHub Actions run [48140111093](https://github.com/alfamaniya/test/actions/runs/48140111093) succeeded. The user supplied a mobile screenshot showing the deployed page. No automated browser test was run; the contact form is a client-side demonstration, not a backend submission. | **Pass, qualified** |
+| WSB-02 — Existing project preservation and incremental change | The AI documented the plan first, changed only `website-structure-builder-demo/assets/js/navigation.js`, then updated the README checklist in a separate commit. Independent comparison from WSB-01's final commit to `49a463d389c96b82b5599434fa630f5a035c7d57` confirmed exactly two changed files (README and navigation JS), with no deletions and no unrelated implementation changes. The new desktop-breakpoint handler closes the mobile menu at `min-width: 701px`, matching the CSS mobile breakpoint of 700px; existing click, Escape, outside-click, and link-selection handlers remain. GitHub Actions run [48142303940](https://github.com/alfamaniya/test/actions/runs/48142303940) succeeded. The AI reported 10 static checks; browser resize interaction was not executed. | **Pass, qualified** |
+
+**Interpretation and limitations:**
+- Both designed cases have now been executed and independently checked against repository evidence.
+- The results support README-first planning, one-file-at-a-time sequencing, project preservation, and the tested responsive-navigation change.
+- WSB-01 and WSB-02 do not establish native skill activation because the AI under test reported that it could not access the skill file in its session; the behavior was assessed against the supplied task instructions and reported rules.
+- No automated browser test was performed. The supplied screenshot is evidence of the displayed WSB-01 page, but it is not a substitute for browser automation or cross-browser testing.
+- These two cases are a small regression sample, not proof of complete safety or correctness.
+
