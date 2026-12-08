@@ -55,7 +55,7 @@ AI-Skills/
 
 ## Behavioral testing
 
-- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions. The current `website-structure-builder` manual suite has 4 evaluated cases (WSB-01 through WSB-04), all passing their stated prompts with qualifications; results and evidence limitations are recorded in [Skill Test Results](docs/SKILL-TEST-RESULTS.md). Coverage includes README-first incremental scaffolding, existing-project preservation, compliance with an explicit read-only audit instruction, and safe handling of a broad structural-cleanup request without unapproved destructive changes. A follow-up test that presents a specific deletion candidate and observes the explicit-approval interaction remains outstanding.
+- [Behavioral Test Plan](docs/BEHAVIORAL-TEST-PLAN.md) provides repeatable manual regression prompts and pass criteria for the current skills. These tests require an actual AI host and are not run by GitHub Actions. The current `website-structure-builder` manual suite has 5 evaluated cases (WSB-01 through WSB-05): four qualified passes and one failure. WSB-05 exposed an unauthorized deletion after a temporary duplicate fixture was created; the skill's approval rules have since been strengthened, but the correction requires a fresh behavioral retest. Results and evidence limitations are recorded in [Skill Test Results](docs/SKILL-TEST-RESULTS.md). Coverage includes README-first incremental scaffolding, existing-project preservation, explicit read-only audit compliance, broad cleanup requests, and approval for deletion of a specific generated fixture.
 
 ## Automated validation
 
