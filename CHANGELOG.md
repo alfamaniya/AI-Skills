@@ -4,6 +4,8 @@ All notable repository changes are recorded here.
 
 ## 2026-12-08
 
+- Record WSB-01 and WSB-02 as manually evaluated passes for `website-structure-builder`, with independent GitHub tree/diff and Actions verification, explicit limitations on native skill activation and browser testing, and add WSB-03 as the next destructive-operation approval test.
+
 - Refocus `website-structure-builder` on static websites using only HTML, CSS, and vanilla JavaScript. Require a complete folder/file plan and file-purpose descriptions in the project README before implementation, followed by strictly one-file-at-a-time creation, per-file verification, and a separate progress-checklist update. Frameworks, dependencies, and build tools are excluded from this skill version; add WSB-01 and WSB-02 regression cases and update the README description.
 
 - Strengthen `website-structure-builder` with a modular page architecture requirement: each major section and substantial UI feature (such as header, footer, and navigation menu) gets its own folder and colocated implementation/style files; page files compose modules, with safeguards against needless fragmentation. Update README documentation accordingly.
