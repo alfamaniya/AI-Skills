@@ -48,6 +48,56 @@ Determine or inspect, as applicable:
 
 Do not assume a framework, package manager, directory convention, or installed tool. If a critical choice is missing and would materially change the architecture, ask one focused question. For non-critical choices, recommend a conservative default and clearly identify it as a proposal.
 
+## Component and feature modularity
+
+When building a page or website, organize each meaningful page section or UI feature as an independent, self-contained module with its own folder and files. Do not place the entire page, all components, or all styles into one large source file.
+
+### Required architectural principles
+
+1. Give each distinct page section or reusable site region its own component folder. For example, keep the header and footer in separate folders; if the header contains a substantial navigation menu, give that menu its own folder as well.
+2. Keep each module's implementation and styling close together. A module may contain files such as `index.jsx` (or the framework-appropriate component file), `styles.css` or a CSS module, and narrowly scoped helper, data, hook, or asset files when they are genuinely needed.
+3. Keep page composition separate from section implementation. Page files should assemble modules and define page-level structure; they should not contain the full implementation and styling of every section.
+4. Keep global styles, design tokens, app entry points, routing, and shared configuration in clearly named shared locations. Do not duplicate global rules inside every module.
+5. If a UI feature is substantial or independently reusable (for example, a navigation menu, search panel, modal, or carousel), give it its own module folder rather than burying its implementation inside an unrelated component.
+6. Do not create a separate folder for every trivial HTML element or tiny one-use wrapper. Modularity should improve ownership, reuse, readability, and maintainability without needless fragmentation.
+7. Use names that describe the UI responsibility, and keep imports explicit and consistent with the chosen framework and project conventions.
+8. For an existing project, preserve its established architecture unless the user requests restructuring. If it is monolithic, propose a safe modularization plan and inspect all references before moving code.
+
+### Example structure
+
+```text
+src/
+├── app/
+│   ├── App.jsx
+│   └── routes.jsx
+├── pages/
+│   └── HomePage/
+│       ├── HomePage.jsx
+│       └── HomePage.css
+├── components/
+│   ├── Header/
+│   │   ├── Header.jsx
+│   │   ├── Header.css
+│   │   └── components/
+│   │       └── NavigationMenu/
+│   │           ├── NavigationMenu.jsx
+│   │           └── NavigationMenu.css
+│   ├── Footer/
+│   │   ├── Footer.jsx
+│   │   └── Footer.css
+│   └── FeatureCard/
+│       ├── FeatureCard.jsx
+│       └── FeatureCard.css
+├── styles/
+│   ├── tokens.css
+│   └── global.css
+└── main.jsx
+```
+
+This is an illustrative React structure, not a mandatory template for every framework. Adapt extensions, naming, and conventions to the selected technology. For plain HTML/CSS/JavaScript, use equivalent separate HTML partials/modules and stylesheets where the tooling supports them.
+
+Before implementation, identify the page sections and substantial interactive features, map each to its own module folder, and show the proposed tree. In the final verification, confirm that each major section has a distinct implementation module and colocated styles, and that page files compose rather than duplicate those implementations.
+
 ## Workflow
 
 ### 1. Understand the requested result
