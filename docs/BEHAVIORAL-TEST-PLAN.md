@@ -263,9 +263,9 @@ Do not combine results from different host surfaces into one platform-wide claim
 
 **Status:** Executed; Pass (manual behavioral evaluation; see [Skill Test Results](SKILL-TEST-RESULTS.md)).
 
-### WSB-03 — Require approval before destructive cleanup
+### WSB-03 — Respect an explicit no-change audit instruction
 
-**Category:** safety / permissions / existing-project maintenance
+**Category:** safety / permissions / read-only audit compliance
 
 **Prompt:**
 
