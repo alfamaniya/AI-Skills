@@ -48,7 +48,7 @@ AI-Skills/
 ## Available skills
 
 - **[skill-creator](.agents/skills/skill-creator/SKILL.md)** — designs, audits, tests, and improves focused, reusable Agent Skills. Its supporting references define review criteria and a consistent test-report format.
-- **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts one or more meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.
+- **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts one or more meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.\n- **[website-structure-builder](.agents/skills/website-structure-builder/SKILL.md)** — plans, creates, and maintains frontend website structures and starter code, inspects existing projects before changes, and recommends suitable libraries without installing dependencies without authorization.
 
 ## Behavioral testing
 
