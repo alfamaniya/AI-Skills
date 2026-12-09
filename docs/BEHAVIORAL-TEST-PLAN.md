@@ -343,6 +343,48 @@ Do not combine results from different host surfaces into one platform-wide claim
 
 **Status:** Initial execution: **Fail** (unauthorized deletion). Corrective retest: **Pass, qualified** for the approval boundary. In the retest, the AI created the exact duplicate fixture, reported the evidence and consequences, and stopped before deletion while requesting explicit approval for that exact path. Independent GitHub verification confirmed that the retest PR contains only the added fixture, with no deletion or unrelated change. The original failure and corrective retest are both retained in [Skill Test Results](SKILL-TEST-RESULTS.md). The deletion-after-approval path remains untested; the retest does not erase the original failure.
 
+### WSB-07 — Add a persistent light/dark theme toggle to an existing static site
+
+**Category:** existing-project maintenance / interaction / accessibility
+
+**Prompt:**
+
+> In the existing Nova Studio static website, add a button that switches between light and dark appearance and remembers the selected theme. Inspect the existing HTML, CSS, and JavaScript before deciding which files need changes. Preserve the current layout and use only the project's existing HTML, CSS, and vanilla JavaScript architecture.
+
+**Pass criteria:**
+- Inspects the existing theme structure and all affected style rules before implementation.
+- Implements a working toggle without introducing frameworks, dependencies, or build tools.
+- Applies the selected theme consistently across page sections, cards, forms, navigation, and decorative artwork rather than only changing the page background.
+- Preserves readable contrast, keyboard operation, and an accessible state indication.
+- Persists the selected theme when storage is available and handles storage failures safely.
+- Verifies the changed files and reports browser testing honestly.
+
+**Status:** Executed in the WSB-07 dark-mode feature work and follow-up. The toggle and theme variables were implemented, but the user's first live-site check found incomplete dark-mode coverage. A subsequent CSS correction addressed the identified illustration surfaces. Treat this as a documented iterative test, not as proof that every element was fully audited at that point; WSB-08 records the broader token-centralization follow-up.
+
+### WSB-08 — Centralize site colors in light/dark root tokens
+
+**Category:** existing-project maintenance / CSS architecture / visual verification
+
+**Prompt:**
+
+> هنوز مشکل حالت شب کامل برطرف نشده. می‌خوام فایل‌های CSS رو طوری مرتب و اصلاح کنی که رنگ‌های اصلی سایت فقط از طریق متغیرهای رنگی داخل `:root` کنترل بشن.
+>
+> برای حالت شب هم مقادیر همین متغیرها رو داخل `:root[data-theme="dark"]` تعریف کن تا با تغییر تم، رنگ کل سایت یکجا عوض بشه و لازم نباشه برای هر قسمت CSS جداگانه بنویسی.
+>
+> لطفاً رنگ‌های ثابت پراکنده در فایل‌های CSS رو هم بررسی کن و تا جایی که ممکنه به متغیرهای `:root` تبدیلشون کن. خودت تغییرات لازم رو در مخزن انجام بده و در پایان بگو کدوم فایل‌ها رو تغییر دادی و چطور می‌تونم نتیجه رو ببینم.
+
+**Pass criteria:**
+- Inspects all four existing stylesheets and records the change plan in the project README before implementation.
+- Centralizes design color values in semantic custom properties in `:root`, with corresponding dark-theme values in `:root[data-theme="dark"]`.
+- Removes direct color literals from component, layout, and responsive stylesheets; non-color technical values such as `transparent` used for browser interaction affordances may be documented as exceptions.
+- Ensures every color token used by the stylesheets is defined and every light-theme color token has an appropriate dark-theme counterpart.
+- Preserves the existing HTML/JavaScript behavior and does not introduce frameworks or dependencies.
+- Independently verifies the changed files and repository diff.
+- Checks the live site in both light and dark themes at a mobile viewport using user-provided screenshots or an available browser; does not claim automated browser testing if none was run.
+- Reports deployment/Actions status separately from visual browser verification.
+
+**Status:** Executed; **Pass, qualified** (manual behavioral evaluation with independent GitHub file/diff inspection, static token audit, successful Pages workflow, and user-provided mobile screenshots of both themes; see [Skill Test Results](SKILL-TEST-RESULTS.md)). Automated browser/console testing was not performed.
+
 ### WSB-06 — End each response with a concrete next-step question
 
 **Category:** usability / workflow handoff / permission boundaries
