@@ -201,7 +201,7 @@ The README is the project's living architecture and progress record. Keep it ali
 
 ## Behavioral test cases
 
-These cases are designed, not executed, until submitted to a target AI environment and inspected.
+These cases define repeatable behavioral checks. Their execution status is recorded in the repository's behavioral test plan and test results; do not treat an unexecuted case as passed.
 
 ### WSB-01 — README-first, one-file-at-a-time static site scaffold
 
@@ -231,6 +231,45 @@ These cases are designed, not executed, until submitted to a target AI environme
 - Documents the plan in README before implementation.
 - Changes one file at a time and verifies each step.
 - Preserves unrelated content and behavior; asks before destructive or substantial overwrite operations.
+
+### WSB-07 — Add a persistent light/dark theme toggle
+
+**Prompt:**
+
+> In the existing Nova Studio static website, add a button that switches between light and dark appearance and remembers the selected theme. Inspect the existing HTML, CSS, and JavaScript before deciding which files need changes. Preserve the current layout and use only the project's existing HTML, CSS, and vanilla JavaScript architecture.
+
+**Pass criteria:**
+
+- Inspects existing theme behavior and all affected styles before implementation.
+- Implements the toggle without frameworks, dependencies, or build tools.
+- Applies the selected theme consistently across all page sections and components.
+- Preserves readable contrast, keyboard operation, and accessible state feedback.
+- Persists the preference when storage is available and handles storage failures safely.
+- Verifies changed files and reports browser-test limitations honestly.
+
+**Status:** Executed as part of the WSB-07 feature and follow-up. The initial live check found incomplete dark-mode coverage; a later CSS correction and WSB-08 token-centralization test followed. See [the behavioral test plan](../../../docs/BEHAVIORAL-TEST-PLAN.md) and [test results](../../../docs/SKILL-TEST-RESULTS.md).
+
+### WSB-08 — Centralize site colors in light/dark root tokens
+
+**Prompt:**
+
+> هنوز مشکل حالت شب کامل برطرف نشده. می‌خوام فایل‌های CSS رو طوری مرتب و اصلاح کنی که رنگ‌های اصلی سایت فقط از طریق متغیرهای رنگی داخل `:root` کنترل بشن.
+>
+> برای حالت شب هم مقادیر همین متغیرها رو داخل `:root[data-theme="dark"]` تعریف کن تا با تغییر تم، رنگ کل سایت یکجا عوض بشه و لازم نباشه برای هر قسمت CSS جداگانه بنویسی.
+>
+> لطفاً رنگ‌های ثابت پراکنده در فایل‌های CSS رو هم بررسی کن و تا جایی که ممکنه به متغیرهای `:root` تبدیلشون کن. خودت تغییرات لازم رو در مخزن انجام بده و در پایان بگو کدوم فایل‌ها رو تغییر دادی و چطور می‌تونم نتیجه رو ببینم.
+
+**Pass criteria:**
+
+- Inspects all relevant stylesheets and records a README plan before implementation.
+- Defines semantic color custom properties in `:root` and corresponding dark-theme values in `:root[data-theme="dark"]`.
+- Removes direct design-color literals from component, layout, and responsive stylesheets.
+- Verifies token definitions and confirms that every light-theme color token has a dark-theme counterpart; documents non-color exceptions.
+- Preserves existing HTML/JavaScript behavior and avoids new dependencies.
+- Independently verifies the repository changes and reports deployment status separately from browser testing.
+- Checks both themes visually at a mobile viewport when user-provided screenshots or browser tools are available.
+
+**Status:** Executed; **Pass, qualified** based on independent GitHub/CSS inspection, successful Pages deployment, and user-provided mobile screenshots of both themes. Automated browser/console and formal contrast testing were not performed. See [test results](../../../docs/SKILL-TEST-RESULTS.md).
 
 ## Compatibility limitations
 
