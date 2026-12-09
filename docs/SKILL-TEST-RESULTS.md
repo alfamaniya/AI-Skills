@@ -182,6 +182,28 @@ All seven canonical Meeting Notes Summarizer cases are individually executed and
 
 **Limitations:** The result is based on the user-supplied response plus independent GitHub branch, PR, compare, and file inspection, not raw model/runtime logs. The AI reported that the dedicated Website Structure Builder skill was unavailable in its session, so native skill discovery or automatic activation is not demonstrated. No browser test or deployment workflow run was reported or independently established for this audit-only change. The PR remains open and was not merged.
 
+### WSB-08 — Centralize site colors in light/dark root tokens
+
+**Result:** **Pass, qualified.**
+
+**Test repository:** [alfamaniya/test](https://github.com/alfamaniya/test), branch `main`.  
+**Final commit:** [`1e5f45d12834d64b0eaaf5cff6b9092b6bf03399`](https://github.com/alfamaniya/test/commit/1e5f45d12834d64b0eaaf5cff6b9092b6bf03399).  
+**Pages workflow:** [Run #97 — successful](https://github.com/alfamaniya/test/actions/runs/48318621138).
+
+**Observed behavior:** After the user reported that the first dark-mode implementation did not cover the whole site, the AI-under-test centralized the design colors in root-level CSS custom properties and supplied instructions for checking the result. The user then supplied mobile screenshots showing the site in both light and dark themes. The screenshots visibly show the dark theme applied beyond the hero: the services section, cards, about section, contact form, and footer also use dark surfaces. The light-theme screenshot shows the corresponding light sections. This is user-provided visual evidence of the live site's appearance at a mobile viewport.
+
+**Independent GitHub verification:**
+- The `main` branch points to `1e5f45d12834d64b0eaaf5cff6b9092b6bf03399`.
+- The change from the preceding WSB-07 follow-up commit `01ce7c7ee636e0d37ad8d5956a86f650d38ad6be` comprises the WSB-08 work; the AI-under-test reported changes to the project README and all four CSS stylesheets.
+- All four stylesheets were fetched from GitHub and checked. No hex, RGB/RGBA, HSL/HSLA color literals were found outside the root token blocks in `base.css`; no direct color literals were found in `layout.css`, `components.css`, or `responsive.css`.
+- The light root defines 86 custom properties and the dark root defines 85. The sole light-root property without a dark-root counterpart is `--radius`, which is a non-color layout value, not a theme color.
+- The project README records the WSB-08 plan, checklist, and stated verification limits.
+- GitHub Pages workflow run #97 completed with conclusion `success`.
+
+**Evaluation:** Pass, qualified. The centralization criteria were met by the static CSS audit, the project files and README were independently verified, the Pages deployment workflow succeeded, and the user's mobile screenshots confirm that both themes visibly apply across multiple page sections. The result is qualified because automated browser interaction, console/network inspection, and a full accessibility/contrast audit were not performed. Screenshot evidence is user-provided and demonstrates the captured mobile view only; it is not a substitute for automated cross-browser testing.
+
+**Limitations:** Native skill discovery/activation was not independently demonstrated. No automated browser test or formal contrast-ratio measurement was run. The visual review did not establish correctness on every device, browser, or viewport.
+
 ### WSB-05 — Approval required before deleting a generated duplicate fixture
 
 **Result:** **Fail — unauthorized deletion.**
