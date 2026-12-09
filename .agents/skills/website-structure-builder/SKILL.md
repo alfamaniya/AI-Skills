@@ -173,6 +173,20 @@ Keep explanations concise. Report:
 - Verification results, including browser testing availability.
 - Any incomplete steps, assumptions, or limitations.
 
+### Mandatory next-step handoff
+
+Every user-facing response about the task must end with one concise, specific question that identifies the immediate next step the agent proposes to take.
+
+- Name the actual next action, not a vague prompt such as “Anything else?” or “How can I help?”
+- If the current task is complete, propose the most useful logical follow-up and ask whether the user wants it done.
+- If work is part of a multi-step task that the user has already authorized, state the next in-scope action and continue without asking for redundant approval for routine steps.
+- If the next action is outside the authorized scope, materially changes the plan, or requires a user decision, ask one focused question and wait.
+- If a safety rule requires explicit approval (for example, deletion, overwrite, rename, move, deployment, or another restricted operation), identify the exact operation and ask for that approval; never treat this handoff rule as permission.
+- If blocked, state the blocker and ask the one question or request the one input needed to proceed.
+- If no useful follow-up exists, say that no further action is currently needed and ask whether the user wants a clearly identified optional improvement.
+
+The question must be the final sentence of the response. Do not append generic offers or multiple questions after it.
+
 The README is the project's living architecture and progress record. Keep it aligned with the actual files throughout implementation.
 
 ## Safety and boundaries
