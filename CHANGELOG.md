@@ -4,6 +4,9 @@ All notable repository changes are recorded here.
 
 ## 2026-12-09
 
+- Add WSB-07 and WSB-08 theme regression cases and record WSB-08 as a qualified pass: independent inspection confirmed centralized CSS color tokens, the GitHub Pages deployment succeeded, and user-provided mobile screenshots showed both light and dark themes. Document that automated browser/console testing and formal contrast measurement were not performed; update the skill, behavioral test plan, test results, and repository summary.
+
+
 - Strengthen `website-structure-builder` output behavior: every task response must end with one concrete question identifying the proposed next step, while avoiding redundant approval prompts during already-authorized routine workflows and preserving all explicit safety/permission gates. Add WSB-06 to the behavioral test plan.
 
 ## 2026-12-08
