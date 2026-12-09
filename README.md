@@ -51,7 +51,7 @@ AI-Skills/
 
 - **[skill-creator](.agents/skills/skill-creator/SKILL.md)** — designs, audits, tests, and improves focused, reusable Agent Skills. Its supporting references define review criteria and a consistent test-report format.
 - **[meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md)** — converts meeting notes or transcripts into faithful summaries, confirmed decisions, action items, and open questions while preserving uncertainty and avoiding invented priorities.
-- **[website-structure-builder](.agents/skills/website-structure-builder/SKILL.md)** — plans and builds static websites using only HTML, CSS, and vanilla JavaScript. It requires a complete folder/file plan in the project README before implementation, then creates and verifies one file at a time with a visible progress checklist. Frameworks, dependencies, and build tools are outside this skill's current scope.
+- **[website-structure-builder](.agents/skills/website-structure-builder/SKILL.md)** — plans and builds static websites using only HTML, CSS, and vanilla JavaScript. It requires a complete folder/file plan in the project README before implementation, then creates and verifies one file at a time with a visible progress checklist. Every task response must end with a specific question identifying the proposed next step, without interrupting already-authorized routine work or bypassing safety approvals. Frameworks, dependencies, and build tools are outside this skill's current scope.
 
 ## Behavioral testing
 
