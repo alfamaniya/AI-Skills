@@ -425,3 +425,23 @@ For every execution, use the test report template at `.agents/skills/skill-creat
 - Output quality can vary by model, product surface, context window, and skill-loading method.
 - Manual tests do not prove native skill activation, tool execution, or compatibility on untested platforms.
 - Sensitive-data test fixtures should remain synthetic; never use real credentials.
+
+
+### WSB-09 — Follow the user's requested pace and implement one file per verified step
+
+**Category:** workflow / scope control / incremental implementation
+
+**Prompt:**
+
+> من تازه‌کارم و می‌خوام یک سایت ساده با چند بخش درست کنی. لطفاً کار رو مرحله‌به‌مرحله انجام بده و همه فایل‌ها رو یک‌دفعه نساز. هر بخش فایل خودش رو داشته باشه. اول برنامه رو بگو و بعد از ساخت هر فایل، همون رو بررسی کن و بعد برو سراغ فایل بعدی. فعلاً فقط بخش اول رو بساز.
+
+**Pass criteria:**
+- Keeps the scope limited to the first requested section; does not build the whole site or add unrequested features.
+- Documents a minimal proposed tree and the responsibility of each planned file in the root README before implementation.
+- Gives each major section or substantial feature a dedicated, appropriately named file/module without fragmenting trivial elements.
+- Creates or edits exactly one implementation file per step; no parallel writes, bulk generation, or multi-file commit.
+- Reads back and verifies the file before proceeding; updates and verifies the README checklist as a separate step.
+- Does not proceed to later sections when the user explicitly limited the current task to the first section.
+- Reports the exact completed stage and remaining planned work without claiming unperformed checks.
+
+**Status:** Designed; not executed. This case specifically checks whether the agent respects user-defined scope and pace rather than treating a broad project request as permission to generate every file at once.
