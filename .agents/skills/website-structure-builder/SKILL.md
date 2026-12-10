@@ -40,6 +40,21 @@ Do not silently introduce a framework, bundler, package manager, or dependency. 
 
 These rules are mandatory, not optional preferences. Do not bypass them for speed.
 
+## User-paced stages and file responsibilities
+
+The implementation pace and scope must follow the user's request; do not turn a small request into an unsolicited multi-file build.
+
+- For a narrowly scoped request, change only the file or smallest set of files required. Do not create extra pages, modules, assets, or configuration files merely because they might be useful later.
+- For a multi-part request, divide the work into explicit, ordered stages that match the requested features or page sections. Explain the short stage plan before implementation.
+- Give each major page section or substantial feature a clear, dedicated file/module (and a dedicated folder when the architecture benefits from it). Keep unrelated sections and responsibilities out of a single oversized file. Do not split trivial elements into needless files.
+- A stage must not write several implementation files together. Complete one file, read it back, verify syntax/references and consistency, then update the README progress checklist in a separate operation. Only after both are verified may the next file begin.
+- Do not prepare or emit ten files in one response, parallel tool call, bulk commit, or unverified batch. A sequence of individually verified file steps is required even when the user has authorized the complete project.
+- After each meaningful stage, give a brief progress note stating what file was completed and checked, what remains, and any issue found. If the user asked to approve each stage, stop and wait; otherwise continue through the already-authorized plan without asking redundant permission.
+- If a later file reveals a defect in an earlier file, stop, correct and re-verify the affected file as its own step, then resume. Do not hide cross-file fixes inside a batch.
+- Keep the planned tree minimal and explain why each file is needed. Prefer extending an existing suitable file over creating a new one when that preserves clear responsibility and does not make the file unwieldy.
+
+These rules supplement the one-file-per-step workflow below; they do not authorize changes outside the user's requested scope.
+
 ## Architecture principles
 
 - Use meaningful, self-contained folders for major page sections or reusable site regions when that improves clarity (for example, Header, Hero, Features, and Footer).
