@@ -2,6 +2,10 @@
 
 All notable repository changes are recorded here.
 
+## 2026-12-10
+
+- Strengthen `website-structure-builder` with user-paced implementation stages: keep changes within the requested scope, assign major sections/features dedicated files, implement and verify one file per step, update README progress separately, and report concise checkpoints. Add WSB-09 as a designed, not-yet-executed behavioral regression case.
+
 ## 2026-12-09
 
 - Add WSB-07 and WSB-08 theme regression cases and record WSB-08 as a qualified pass: independent inspection confirmed centralized CSS color tokens, the GitHub Pages deployment succeeded, and user-provided mobile screenshots showed both light and dark themes. Document that automated browser/console testing and formal contrast measurement were not performed; update the skill, behavioral test plan, test results, and repository summary.
