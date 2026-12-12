@@ -1,0 +1,43 @@
+skill:
+  name: web-engineering-skill
+  version: 1.0.0
+  default_stack:
+    - HTML5
+    - CSS3
+    - Vanilla JavaScript
+  response_language: user_language
+  code_identifiers: English
+  readmes:
+    bilingual: true
+    languages:
+      - fa
+      - en
+    every_directory: true
+  project_memory:
+    file: PROJECT_CONTEXT.md
+    isolate_by_repository: true
+  workflow:
+    repository_onboarding_required: true
+    approval_before_structural_or_code_changes: true
+    report_tests_truthfully: true
+  permissions:
+    independent:
+      - read
+      - analyze
+      - plan
+      - non_destructive_checks
+    approval_required:
+      - material_edits
+      - architecture_changes
+      - dependency_installation
+      - branch_commit_pull_request
+      - workflow_changes
+      - deployment
+    explicit_each_time:
+      - deletion
+      - force_push
+      - history_rewrite
+      - production_release
+      - secret_changes
+      - permission_changes
+      - irreversible_migration
